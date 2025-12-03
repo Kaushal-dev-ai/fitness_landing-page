@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Performance | Elite Fitness Coaching</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            light: '#1e293b',
+                            accent: '#a3e635', // Lime 400
+                            accentHover: '#84cc16', // Lime 500
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .text-gradient {
+            background: linear-gradient(to right, #a3e635, #22c55e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(163, 230, 53, 0.2);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a3e635;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-accent selection:text-brand-dark">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i class="fas fa-bolt text-brand-accent text-3xl"></i>
+                    <span class="font-bold text-2xl tracking-tighter text-white">APEX<span class="text-brand-accent">.</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#method" class="text-gray-300 hover:text-brand-accent transition-colors text-sm font-semibold uppercase tracking-wide">Method</a>
+                    <a href="#transformations" class="text-gray-300 hover:text-brand-accent transition-colors text-sm font-semibold uppercase tracking-wide">Results</a>
+                    <a href="#programs" class="text-gray-300 hover:text-brand-accent transition-colors text-sm font-semibold uppercase tracking-wide">Programs</a>
+                    <a href="#contact" class="bg-brand-accent hover:bg-brand-accentHover text-brand-dark px-6 py-2.5 rounded-full font-bold transition-all transform hover:scale-105">
+                        Start Free Trial
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark border-t border-gray-800 absolute w-full">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#method" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800">Method</a>
+                <a href="#transformations" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800">Results</a>
+                <a href="#programs" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800">Programs</a>
+                <a href="#contact" class="block px-3 py-2 mt-4 text-center rounded-md text-base font-bold bg-brand-accent text-brand-dark">Start Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-linear-to-b from-brand-dark/80 via-brand-dark/90 to-brand-dark"></div>
+            <img src="https://placehold.co/1920x1080/111827/333333?text=Gym+Atmosphere" alt="Background" class="w-full h-full object-cover opacity-30">
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-block mb-4 px-4 py-1.5 rounded-full border border-brand-accent/30 bg-brand-accent/10 backdrop-blur-sm animate-fade-in-up" style="animation-delay: 0.1s;">
+                <span class="text-brand-accent text-sm font-bold tracking-wide uppercase">Accepting New Clients for Fall 2025</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-black text-white mb-6 tracking-tight leading-none animate-fade-in-up" style="animation-delay: 0.2s;">
+                DEFINE YOUR <br>
+                <span class="text-gradient">TRUE STRENGTH</span>
+            </h1>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-400 animate-fade-in-up" style="animation-delay: 0.3s;">
+                Stop guessing. Start progressing. Elite 1-on-1 coaching, custom nutrition plans, and data-driven training designed for your specific physiology.
+            </p>
+            <div class="mt-10 flex flex-col sm:flex-row justify-center gap-4 animate-fade-in-up" style="animation-delay: 0.4s;">
+                <a href="#contact" class="px-8 py-4 bg-brand-accent text-brand-dark font-bold rounded-full text-lg hover:bg-brand-accentHover transition-all transform hover:scale-105 shadow-[0_0_20px_rgba(163,230,53,0.3)]">
+                    Get Your Custom Plan
+                </a>
+                <a href="#programs" class="px-8 py-4 border border-gray-600 text-white font-bold rounded-full text-lg hover:bg-gray-800 hover:border-gray-500 transition-all">
+                    View Programs
+                </a>
+            </div>
+
+            <!-- Social Proof Strip -->
+            <div class="mt-16 pt-8 border-t border-gray-800 flex flex-col md:flex-row items-center justify-center gap-8 text-gray-500 animate-fade-in-up" style="animation-delay: 0.6s;">
+                <span class="text-sm font-semibold uppercase tracking-widest">Trusted By Athletes From</span>
+                <div class="flex gap-6 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+                   <i class="fab fa-nike text-2xl"></i>
+                   <i class="fab fa-nutritionix text-2xl"></i>
+                   <i class="fas fa-dumbbell text-2xl"></i>
+                   <i class="fas fa-running text-2xl"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-10 bg-brand-light border-y border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="reveal">
+                    <div class="text-4xl font-black text-white mb-1">500+</div>
+                    <div class="text-sm text-brand-accent font-bold uppercase tracking-wider">Clients Transformed</div>
+                </div>
+                <div class="reveal">
+                    <div class="text-4xl font-black text-white mb-1">10k+</div>
+                    <div class="text-sm text-brand-accent font-bold uppercase tracking-wider">Lbs Lost</div>
+                </div>
+                <div class="reveal">
+                    <div class="text-4xl font-black text-white mb-1">100%</div>
+                    <div class="text-sm text-brand-accent font-bold uppercase tracking-wider">Science Based</div>
+                </div>
+                <div class="reveal">
+                    <div class="text-4xl font-black text-white mb-1">24/7</div>
+                    <div class="text-sm text-brand-accent font-bold uppercase tracking-wider">Coach Access</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Method Section -->
+    <section id="method" class="py-24 relative overflow-hidden">
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-brand-accent/5 rounded-full blur-3xl"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-brand-accent font-bold tracking-widest uppercase mb-3">The Apex Method</h2>
+                <h3 class="text-3xl md:text-5xl font-bold text-white">Not Just a Workout.<br>A Lifestyle Architecture.</h3>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-brand-light p-8 rounded-2xl border border-gray-800 card-hover transition-all duration-300 reveal">
+                    <div class="w-14 h-14 bg-brand-dark rounded-xl flex items-center justify-center mb-6 border border-gray-700">
+                        <i class="fas fa-dna text-brand-accent text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Genetic-Based Programming</h4>
+                    <p class="text-gray-400 leading-relaxed">
+                        Cookie-cutter plans fail because they ignore your biology. We tailor volume, intensity, and frequency to your specific recovery capacity.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-brand-light p-8 rounded-2xl border border-gray-800 card-hover transition-all duration-300 reveal">
+                    <div class="w-14 h-14 bg-brand-dark rounded-xl flex items-center justify-center mb-6 border border-gray-700">
+                        <i class="fas fa-utensils text-brand-accent text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Flexible Nutrition</h4>
+                    <p class="text-gray-400 leading-relaxed">
+                        No restrictive crash diets. We build a sustainable nutritional framework that lets you eat the foods you love while shredding fat.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-brand-light p-8 rounded-2xl border border-gray-800 card-hover transition-all duration-300 reveal">
+                    <div class="w-14 h-14 bg-brand-dark rounded-xl flex items-center justify-center mb-6 border border-gray-700">
+                        <i class="fas fa-chart-line text-brand-accent text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Relentless Accountability</h4>
+                    <p class="text-gray-400 leading-relaxed">
+                        Weekly check-ins, form reviews, and 24/7 chat support. We monitor your metrics so you never plateau.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs / Pricing -->
+    <section id="programs" class="py-24 bg-black/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">Choose Your Path</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Whether you want to slim down, bulk up, or compete, we have a protocol for you.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Basic Plan -->
+                <div class="bg-brand-light rounded-2xl p-8 border border-gray-800 flex flex-col relative reveal">
+                    <h3 class="text-xl font-bold text-white">The Blueprint</h3>
+                    <div class="my-4">
+                        <span class="text-4xl font-bold text-white">$149</span><span class="text-gray-500">/mo</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-6">Perfect for self-starters who need a roadmap.</p>
+                    <ul class="space-y-4 mb-8 flex-1">
+                        <li class="flex items-center text-gray-300 text-sm"><i class="fas fa-check text-brand-accent mr-3"></i> Customized Training App</li>
+                        <li class="flex items-center text-gray-300 text-sm"><i class="fas fa-check text-brand-accent mr-3"></i> Macro/Calorie Targets</li>
+                        <li class="flex items-center text-gray-300 text-sm"><i class="fas fa-check text-brand-accent mr-3"></i> Monthly Plan Updates</li>
+                        <li class="flex items-center text-gray-500 text-sm"><i class="fas fa-times mr-3 w-4 text-center"></i> 1-on-1 Chat Access</li>
+                    </ul>
+                    <a href="#contact" class="w-full block text-center py-3 rounded-lg border border-gray-600 text-white font-bold hover:bg-gray-700 transition-colors">Select Plan</a>
+                </div>
+
+                <!-- Popular Plan -->
+                <div class="bg-linear-to-b from-gray-800 to-brand-light rounded-2xl p-8 border-2 border-brand-accent flex flex-col relative transform md:-translate-y-4 shadow-2xl shadow-brand-accent/10 reveal">
+                    <div class="absolute top-0 right-0 bg-brand-accent text-brand-dark text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-lg">MOST POPULAR</div>
+                    <h3 class="text-xl font-bold text-white">Total Transformation</h3>
+                    <div class="my-4">
+                        <span class="text-4xl font-bold text-white">$299</span><span class="text-gray-500">/mo</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-6">Full access coaching for serious results.</p>
+                    <ul class="space-y-4 mb-8 flex-1">
+                        <li class="flex items-center text-white text-sm"><i class="fas fa-check text-brand-accent mr-3"></i> Everything in Blueprint</li>
+                        <li class="flex items-center text-white text-sm"><i class="fas fa-check text-brand-accent mr-3"></i> Weekly Video Check-ins</li>
+                        <li class="flex items-center text-white text-sm"><i class="fas fa-check text-brand-accent mr-3"></i> 24/7 WhatsApp Support</li>
+                        <li class="flex items-center text-white text-sm"><i class="fas fa-check text-brand-accent mr-3"></i> Form Correction Analysis</li>
+                    </ul>
+                    <a href="#contact" class="w-full block text-center py-3 rounded-lg bg-brand-accent text-brand-dark font-bold hover:bg-brand-accentHover transition-colors">Get Started</a>
+                </div>
+
+                <!-- Elite Plan -->
+                <div class="bg-brand-light rounded-2xl p-8 border border-gray-800 flex flex-col relative reveal">
+                    <h3 class="text-xl font-bold text-white">Competitor</h3>
+                    <div class="my-4">
+                        <span class="text-4xl font-bold text-white">$499</span><span class="text-gray-500">/mo</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-6">For athletes preparing for stage or sport.</p>
+                    <ul class="space-y-4 mb-8 flex-1">
+                        <li class="flex items-center text-gray-300 text-sm"><i class="fas fa-check text-brand-accent mr-3"></i> Daily Adjustments</li>
+                        <li class="flex items-center text-gray-300 text-sm"><i class="fas fa-check text-brand-accent mr-3"></i> Peak Week Protocols</li>
+                        <li class="flex items-center text-gray-300 text-sm"><i class="fas fa-check text-brand-accent mr-3"></i> Posing/Performance Calls</li>
+                        <li class="flex items-center text-gray-300 text-sm"><i class="fas fa-check text-brand-accent mr-3"></i> Supplement Stack Design</li>
+                    </ul>
+                    <a href="#contact" class="w-full block text-center py-3 rounded-lg border border-gray-600 text-white font-bold hover:bg-gray-700 transition-colors">Apply Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transformation Carousel (Static for demo) -->
+    <section id="transformations" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">Real People.<br>Unreal Results.</h2>
+                    <p class="text-gray-400 mb-8 text-lg">
+                        "I tried everything for 5 years. Apex got me to my goal weight in 4 months. The accountability is what changed everything."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://placehold.co/100x100/a3e635/0f172a?text=JD" alt="Client" class="w-12 h-12 rounded-full border-2 border-brand-accent">
+                        <div>
+                            <p class="text-white font-bold">John Doe</p>
+                            <p class="text-brand-accent text-sm">Lost 45lbs in 16 weeks</p>
+                        </div>
+                    </div>
+                    <div class="mt-10">
+                        <a href="#transformations" class="text-white border-b border-brand-accent hover:text-brand-accent transition-colors pb-1">See more success stories <i class="fas fa-arrow-right ml-2 text-xs"></i></a>
+                    </div>
+                </div>
+                <div class="relative reveal delay-200">
+                    <div class="absolute inset-0 bg-brand-accent blur-3xl opacity-20"></div>
+                    <div class="relative grid grid-cols-2 gap-4">
+                        <img src="https://placehold.co/300x400/1e293b/ffffff?text=Before" class="rounded-xl border border-gray-700 shadow-2xl transform translate-y-4" alt="Transformation Before">
+                        <img src="https://placehold.co/300x400/a3e635/0f172a?text=After" class="rounded-xl border border-gray-700 shadow-2xl transform -translate-y-4" alt="Transformation After">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coach Bio -->
+    <section class="py-24 bg-brand-light border-y border-gray-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+            <div class="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-brand-accent mb-6">
+                <img src="https://placehold.co/200x200/333/fff?text=Coach" alt="Head Coach" class="w-full h-full object-cover">
+            </div>
+            <h2 class="text-2xl font-bold text-white mb-2">Meet Coach Alex</h2>
+            <p class="text-brand-accent font-semibold mb-6">Head of Performance</p>
+            <p class="text-gray-400 text-lg leading-relaxed">
+                "I founded Apex because I was tired of seeing people waste effort on plans that weren't built for them. With a background in Sports Science and over 10 years in the industry, I bring a clinical approach to getting you shredded."
+            </p>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-24">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-white text-center mb-12 reveal">Frequently Asked Questions</h2>
+            
+            <div class="space-y-4 reveal">
+                <!-- Item 1 -->
+                <div class="border border-gray-800 rounded-lg overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left bg-brand-light hover:bg-gray-800 transition-colors flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-white">Do I need a gym membership?</span>
+                        <i class="fas fa-chevron-down text-brand-accent transform transition-transform"></i>
+                    </button>
+                    <div class="hidden px-6 py-4 bg-brand-dark text-gray-400 border-t border-gray-800">
+                        Not necessarily. While a gym allows for more variety, we can build effective programs with home equipment or even bodyweight only.
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="border border-gray-800 rounded-lg overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left bg-brand-light hover:bg-gray-800 transition-colors flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-white">How does the communication work?</span>
+                        <i class="fas fa-chevron-down text-brand-accent transform transition-transform"></i>
+                    </button>
+                    <div class="hidden px-6 py-4 bg-brand-dark text-gray-400 border-t border-gray-800">
+                        We use a dedicated coaching app for all workout logging. For communication, we have instant chat within the app and scheduled weekly video check-ins.
+                    </div>
+                </div>
+                <!-- Item 3 -->
+                <div class="border border-gray-800 rounded-lg overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left bg-brand-light hover:bg-gray-800 transition-colors flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-white">Is there a contract?</span>
+                        <i class="fas fa-chevron-down text-brand-accent transform transition-transform"></i>
+                    </button>
+                    <div class="hidden px-6 py-4 bg-brand-dark text-gray-400 border-t border-gray-800">
+                        No long-term lock-ins. Our coaching is a monthly subscription that you can cancel anytime with 30 days notice.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / CTA Section -->
+    <section id="contact" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-linear-to-br from-brand-accent/10 to-transparent"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-brand-light border border-gray-800 rounded-3xl p-8 md:p-12 shadow-2xl reveal">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Ready to Dominate?</h2>
+                    <p class="text-gray-400">Fill out the form below to apply for coaching. Spaces are limited.</p>
+                </div>
+
+                <form onsubmit="event.preventDefault(); showSuccess();" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">First Name</label>
+                            <input type="text" required class="w-full bg-brand-dark border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-all" placeholder="John">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Last Name</label>
+                            <input type="text" required class="w-full bg-brand-dark border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-all" placeholder="Doe">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Email Address</label>
+                        <input type="email" required class="w-full bg-brand-dark border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-all" placeholder="john@example.com">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Primary Goal</label>
+                        <select class="w-full bg-brand-dark border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-all">
+                            <option>Fat Loss</option>
+                            <option>Muscle Gain</option>
+                            <option>Strength / Powerlifting</option>
+                            <option>Competition Prep</option>
+                            <option>General Health</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full bg-brand-accent text-brand-dark font-bold py-4 rounded-lg hover:bg-brand-accentHover transition-all transform hover:-translate-y-1 shadow-lg shadow-brand-accent/20">
+                        Submit Application
+                    </button>
+                </form>
+
+                <!-- Success Message (Hidden by default) -->
+                <div id="success-message" class="hidden text-center pt-8">
+                    <div class="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-check text-green-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Application Received!</h3>
+                    <p class="text-gray-400">We'll be in touch within 24 hours to schedule your consultation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark border-t border-gray-800 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="fas fa-bolt text-brand-accent text-2xl"></i>
+                        <span class="font-bold text-2xl text-white">APEX<span class="text-brand-accent">.</span></span>
+                    </div>
+                    <p class="text-gray-500 max-w-xs">
+                        Elevating human performance through science, discipline, and expert coaching.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-500 hover:text-brand-accent transition-colors">About</a></li>
+                        <li><a href="#programs" class="text-gray-500 hover:text-brand-accent transition-colors">Programs</a></li>
+                        <li><a href="#transformations" class="text-gray-500 hover:text-brand-accent transition-colors">Success Stories</a></li>
+                        <li><a href="#" class="text-gray-500 hover:text-brand-accent transition-colors">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-gray-400 hover:bg-brand-accent hover:text-brand-dark transition-all">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-gray-400 hover:bg-brand-accent hover:text-brand-dark transition-all">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-gray-400 hover:bg-brand-accent hover:text-brand-dark transition-all">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-600 text-sm">© 2025 Apex Performance Coaching. All rights reserved.</p>
+                <div class="flex space-x-6 text-sm text-gray-600">
+                    <a href="#" class="hover:text-gray-400">Privacy Policy</a>
+                    <a href="#" class="hover:text-gray-400">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Smooth Scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                menu.classList.add('hidden'); // Close mobile menu if open
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // FAQ Toggle
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('.fa-chevron-down');
+            
+            content.classList.toggle('hidden');
+            
+            if (content.classList.contains('hidden')) {
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // Form Success Message
+        function showSuccess() {
+            const form = document.querySelector('form');
+            const successMsg = document.getElementById('success-message');
+            
+            form.style.display = 'none';
+            successMsg.classList.remove('hidden');
+            successMsg.classList.add('animate-fade-in-up');
+        }
+
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
